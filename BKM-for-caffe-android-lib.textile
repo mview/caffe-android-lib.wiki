@@ -10,9 +10,9 @@
 [syncedmem.cpp:217] Check failed: mapped_ptr == cpu_ptr_ (0 vs. 0x5594faa000) Device claims it support zero copy but failed to create correct user ptr buffer
 Reason is clEnqueueMapBuffer() return null pointer, but in my test code, I can't repo the bug. And in my test case there is no copy performance issue. Just do workaround for it.
 [workaround]
-change 
-host_unified_ = host_unified;
-to
-host_unified_ = 0;
-in caffe-opencl/src/caffe/device.cpp
+ change 
+  host_unified_ = host_unified;
+ to
+  host_unified_ = 0;
+ in caffe-opencl/src/caffe/device.cpp
 
