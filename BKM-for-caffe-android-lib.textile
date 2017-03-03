@@ -27,3 +27,8 @@ to
     GOOGLE_LOG(INFO)
 in protobuf/src/google/protobuf/stubs/common.cc :79
 
+3. No libOpenCL.so in system directory
+   Make sure your system support OpenCL. e.g. Mali GPU, you can root system
+     ln -s /vendor/lib64/egl/libGLES_mali.so /system/lib64/libOpenCL
+   If you can't root system,You need use the OpenCL proxy driver. You can add it your apk or put it with your native program and use LD_PRELOAD or LD_LIBRARY_PATH.
+
